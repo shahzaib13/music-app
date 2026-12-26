@@ -1,4 +1,4 @@
-from base import Base
+from src.app.core.db_connection import Base
 from sqlalchemy import String, Integer, ForeignKey
 from sqlalchemy.orm import Mapped, mapped_column
 class Songs(Base):
