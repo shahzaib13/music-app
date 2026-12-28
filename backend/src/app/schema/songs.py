@@ -44,6 +44,11 @@ class SongRequest(BaseModel):
         # lowercase and remove duplicates, keeping the order
         return list(dict.fromkeys(tag.lower() for tag in value))
 
+    @field_validator("featured_artist_ids", check_fields=False)
+    @classmethod
+    def unique_artists(cls, value):
+        return value if value is None else list(dict.fromkeys(value))
+
 
 class SongUpload(SongRequest):
     title: Title
